@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Project Aether - Frontend Dashboard
 
-## Getting Started
+This repository contains the user interface and live telemetry dashboard for Project Aether, an event-driven distributed service monitoring engine. The dashboard visualizes real-time metrics, system conditions, and latency statistics streamed directly from regional edge observers.
 
-First, run the development server:
+## Features
 
+- **Real-Time Data Streaming**: Displays incoming observations instantaneously using continuous server-sent text streams.
+- **High-Performance Presentation**: Renders sub-second telemetry metrics efficiently with zero manual polling overhead.
+- **Responsive Telemetry Table**: Monitors network latency variants, regional sources, and unique tracking identifications in a clean, scannable console design.
+
+## System Architecture
+
+The frontend dashboard serves as the visualization component within a decoupled microservices network:
+1. **Edge Observers**: Autonomous agents execute concurrent service checks utilizing lightweight execution threads and stream structural data to the central node via gRPC.
+2. **Central Node**: The master architecture ingests gRPC streams, persists analytical logs to a time-series database, and pipes live updates out through a unified event broadcast layer.
+3. **Presentation Layer**: This interface establishes a persistent connection to the central node, rendering binary network movements as readable visual data.
+
+The backend core processing engine powering this dashboard is available at:
+[Project Aether Backend Core](https://github.com/awais144506/aether)
+
+## Prerequisites
+
+Ensure the following environments are installed on your local machine:
+- Node.js (Version 18.x or higher)
+
+## Installation and Setup
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/awais144506/aether-frontend
+cd frontend
+```
+### 2. Install Project Dependencies
+```bash
+npm install
+yarn install
+pnpm install
+```
+### 3. Environment Configuration
+```bash
+NEXT_PUBLIC_API=http://localhost:4000
+```
+### 4. Initialize the Development Server
 ```bash
 npm run dev
-# or
 yarn dev
-# or
 pnpm dev
-# or
-bun dev
 ```
+Open http://localhost:3000 in your web browser to view the active telemetry panel.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Synchronizing the Environment
+To verify operational continuity between the frontend and backend systems:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+<ol>
+<li>Ensure the port designated inside NEXT_PUBLIC_API accurately targets the network port assigned to the Spring Boot application (default: 4000).</li>
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<li>Upon initialization, the dashboard will display a live validation status at the top-right corner of the layout, confirming a healthy handshake with the central stream broadcaster.</li>
+</ol>
